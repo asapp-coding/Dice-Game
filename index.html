@@ -4,24 +4,73 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Mono Style Lab</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <h1 id="heading">DICE GAME</h1>
-        <div class="dice">
-            <p>PLAYER 1</p>
-            <img class="img1" id="dice1" src="images/dice1.png" alt="">
+    <header class="hero">
+        <div class="hero__content">
+            <p class="eyebrow">Image Styler</p>
+            <h1>Monochrome Style Studio</h1>
+            <p class="lede">Upload an image, pick one of 59 curated styles, and generate a crisp, high-contrast monochrome rendition that keeps every detail.</p>
         </div>
-        <div class="dice">
-            <p>PLAYER 2</p>
-            <img class="img2" id="dice2" src="images/dice2.png" alt="">
-        </div>
-        <div class="button-center">
-            <button onclick="changeDice()">PLAY</button>
-        </div>
-    </div>
+    </header>
+
+    <main class="grid">
+        <section class="panel panel--input">
+            <div class="panel__header">
+                <h2>1. Input</h2>
+                <p class="hint">Drop an image or tap to browse. We keep everything local.</p>
+            </div>
+            <div class="upload" id="dropZone">
+                <input type="file" id="fileInput" accept="image/*" aria-label="Upload an image">
+                <p class="upload__label">Drag & Drop</p>
+                <p class="upload__hint">or click to choose a file</p>
+            </div>
+            <div class="control">
+                <label for="styleSelect">2. Choose a style</label>
+                <select id="styleSelect"></select>
+            </div>
+            <div class="actions">
+                <button id="convertBtn" type="button">Convert to style</button>
+                <button id="downloadBtn" type="button" class="ghost">Download styled image</button>
+            </div>
+            <div class="style-note" id="styleNote"></div>
+        </section>
+
+        <section class="panel panel--preview">
+            <div class="panel__header">
+                <h2>Preview</h2>
+                <p class="hint">Original vs. Monochrome style rendering</p>
+            </div>
+            <div class="preview-grid">
+                <div class="preview-card">
+                    <p class="preview-title">Original</p>
+                    <div class="frame">
+                        <img id="originalPreview" alt="Original upload preview" src="" />
+                    </div>
+                </div>
+                <div class="preview-card">
+                    <p class="preview-title">Styled</p>
+                    <div class="frame">
+                        <canvas id="styledCanvas"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel panel--list">
+            <div class="panel__header">
+                <h2>Style glossary</h2>
+                <p class="hint">Every style prompt in the current pack.</p>
+            </div>
+            <ul class="style-list" id="styleList"></ul>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Designed with a bold black &amp; white palette to spotlight your visuals.</p>
+    </footer>
     <script src="app.js"></script>
 </body>
 </html>
